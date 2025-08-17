@@ -1,0 +1,35 @@
+from model.task import Task
+import heapq
+
+tasks: list[Task] = []
+counter = 0
+# If you are creating service with @staticmethod the __init__ method is not needed
+#
+#
+
+class TaskSchedulerServiceOld:
+
+    @staticmethod
+    def create_task(task: Task):
+        global counter
+        counter += 1
+        task.counter = counter
+        heapq.heappush(tasks, task)
+        return {"message": "Task successfully created"}
+
+    @staticmethod
+    def get_task() -> Task:
+        return heapq.heappop(tasks)
+
+    @staticmethod
+    def get_all_tasks() -> list[Task]:
+        return tasks
+
+    @staticmethod
+    def delete_task(task_id: int):
+        for i, task in enumerate(tasks):
+            if task.id == task_id:
+                tasks.pop(i)
+                heapq.heapify(tasks)
+                return {"message": f"Task with id: {task_id} deleted"}
+        return {"message": f"Task with id: {task_id} not found"}

@@ -1,0 +1,12 @@
+[project]
+name = "task-scheduler"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.116.1",
+    "pydantic>=2.11.7",
+]
+[virtualenvs]
+path = "/Users/deeplotia/workspace/personal/projects-py/2025/FastAPI/Iron/Examples/task_scheduler/.venv"
